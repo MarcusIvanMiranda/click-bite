@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Click Bite</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: SPLASH                                               -->
+  <!-- ============================================================ -->
+  <div id="screen-splash" class="screen">
+    <div class="splash-logo">
+      <div class="splash-hexagon">
+        <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,10 200,57.5 200,162.5 110,210 20,162.5 20,57.5"
+            fill="none" stroke="#1E3A5F" stroke-width="3"/>
+        </svg>
+        <div class="splash-text">
+          <div class="splash-icon">🍔🍟</div>
+          <div class="splash-brand">CLICK<br>BITE</div>
+          <div class="splash-tagline">Cravings Called. We Answered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: AUTH CHOICE                                          -->
+  <!-- ============================================================ -->
+  <div id="screen-auth" class="screen">
+    <div class="auth-logo-area">
+      <div style="background:var(--yellow);border-radius:24px;padding:30px 40px;text-align:center;">
+        <div style="font-size:48px;margin-bottom:8px;">🍔🍟</div>
+        <div style="font-family:var(--font-head);font-size:36px;color:var(--navy);">CLICK BITE</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:3px;color:var(--navy);margin-top:4px;">CRAVINGS CALLED. WE ANSWERED</div>
+      </div>
+    </div>
+    <div class="auth-buttons">
+      <button id="btn-login" class="btn-primary">Log in</button>
+      <button id="btn-signup" class="btn-secondary">Sign up</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: LOGIN                                                -->
+  <!-- ============================================================ -->
+  <div id="screen-login" class="screen">
+    <div class="form-header">
+      <h1>Log In</h1>
+    </div>
+    <div class="role-chips">
+      <button class="role-chip" data-role="student">Student</button>
+      <button class="role-chip" data-role="employee">Employee</button>
+      <button class="role-chip" data-role="staff">Canteen Staff</button>
+    </div>
+    <div class="form-fields">
+      <input id="login-username" class="field-input" type="text" placeholder="USERNAME:" />
+      <input id="login-id" class="field-input" type="text" placeholder="ID NUMBER:" />
+      <p id="login-error" class="error-msg"></p>
+    </div>
+    <div class="form-nav">
+      <button id="btn-login-back" class="btn-ghost">&lt;&lt; Back</button>
+      <button id="btn-login-done" class="btn-dark">Done</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: SIGNUP                                               -->
+  <!-- ============================================================ -->
+  <div id="screen-signup" class="screen">
+    <div class="form-header">
+      <h1>Sign Up</h1>
+    </div>
+    <div class="role-chips">
+      <button class="role-chip" data-role="student">Student</button>
+      <button class="role-chip" data-role="employee">Employee</button>
+      <button class="role-chip" data-role="staff">Canteen Staff</button>
+    </div>
+    <div class="form-fields">
+      <input id="signup-fullname" class="field-input" type="text" placeholder="Fullname...." />
+      <input id="signup-username" class="field-input" type="text" placeholder="Username...." />
+      <input id="signup-id" class="field-input" type="text" placeholder="ID number...." />
+      <p id="signup-error" class="error-msg"></p>
+    </div>
+    <div class="form-nav">
+      <button id="btn-signup-back" class="btn-ghost">&lt;&lt; Back</button>
+      <button id="btn-signup-done" class="btn-dark">Done</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: ORDER TYPE                                           -->
+  <!-- ============================================================ -->
+  <div id="screen-order-type" class="screen">
+    <div class="page-header"><h1>Click Bite Menu</h1></div>
+    <div class="content">
+      <div class="order-type-row">
+        <button class="order-type-btn" data-type="dine-in">DINE-IN</button>
+        <button class="order-type-btn" data-type="take-out">TAKE-OUT</button>
+      </div>
+      <div style="display:flex;justify-content:center;">
+        <button class="order-type-center" data-type="pick-up">PICK-UP</button>
+      </div>
+    </div>
+    <div style="padding: 0 24px 36px;">
+      <button id="btn-ordertype-back" class="btn-ghost" style="width:100%;">&lt;&lt; Back</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: CATEGORY                                             -->
+  <!-- ============================================================ -->
+  <div id="screen-category" class="screen">
+    <div class="page-header"><h1>Click Bite Menu</h1></div>
+    <div class="content">
+      <div class="category-grid">
+        <button class="category-btn" data-cat="rice">RICE MEAL</button>
+        <button class="category-btn" data-cat="drinks">DRINKS</button>
+        <button class="category-btn" data-cat="snacks">SNACKS</button>
+        <button class="category-btn" data-cat="desserts">DESSERTS</button>
+      </div>
+    </div>
+    <div style="padding: 0 24px 36px;">
+      <button id="btn-category-back" class="btn-ghost" style="width:100%;">&lt;&lt; Back</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: MENU                                                 -->
+  <!-- ============================================================ -->
+  <div id="screen-menu" class="screen">
+    <!-- Status bar spacer handled by sidebar padding -->
+    <div class="menu-sidebar">
+      <div class="sidebar-logo">Click<br>Bite<br>Menu</div>
+      <button class="sidebar-item active" data-cat="rice">RICE MEAL</button>
+      <button class="sidebar-item" data-cat="drinks">DRINKS</button>
+      <button class="sidebar-item" data-cat="snacks">SNACKS</button>
+      <button class="sidebar-item" data-cat="desserts">DESSERTS</button>
+    </div>
+    <div class="menu-main">
+      <div id="menu-cat-title" class="menu-category-title">RICE MEAL</div>
+      <div id="menu-items-list" class="menu-items-scroll"></div>
+      <div class="menu-done-bar">
+        <button id="btn-menu-done" class="btn-ghost" style="padding:10px 20px;font-size:14px;">Done</button>
+        <button id="btn-view-cart" class="view-cart-btn">
+          View Cart
+          <span id="cart-badge" class="cart-badge" style="display:none;">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: CART                                                 -->
+  <!-- ============================================================ -->
+  <div id="screen-cart" class="screen">
+    <div class="page-header"><h1>View Cart</h1></div>
+    <div id="cart-items" class="content"></div>
+    <div class="cart-total-row">
+      <span>Total:</span>
+      <span id="cart-total-amount">₱0</span>
+    </div>
+    <div class="cart-nav">
+      <button id="btn-cart-back" class="btn-ghost">&lt;&lt; Back</button>
+      <button id="btn-cart-checkout" class="btn-dark">Check out &gt;&gt;</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: CHECKOUT                                             -->
+  <!-- ============================================================ -->
+  <div id="screen-checkout" class="screen">
+    <div class="page-header"><h1>Checkout</h1></div>
+    <div class="content">
+      <div id="checkout-items"></div>
+      <hr class="checkout-divider" />
+      <div class="checkout-total">
+        <span>Total:</span>
+        <span id="checkout-total-amount">₱0</span>
+      </div>
+    </div>
+    <div class="cart-nav">
+      <button id="btn-checkout-back" class="btn-ghost">&lt;&lt; Back</button>
+      <button id="btn-checkout-proceed" class="btn-dark">Proceed</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: PAYMENT                                              -->
+  <!-- ============================================================ -->
+  <div id="screen-payment" class="screen">
+    <div class="page-header"><h1>Payment</h1></div>
+    <div class="content">
+      <div class="payment-option" data-method="cash">
+        <div class="payment-radio" id="radio-cash"></div>
+        <span class="payment-label">Cash</span>
+      </div>
+      <div class="payment-option" data-method="gcash">
+        <div class="payment-radio" id="radio-gcash"></div>
+        <div class="gcash-logo">
+          <span style="font-size:28px;">🔵</span>
+          <span>GCash</span>
+        </div>
+      </div>
+    </div>
+    <div class="cart-nav">
+      <button id="btn-payment-back" class="btn-ghost">&lt;&lt; Back</button>
+      <button id="btn-payment-proceed" class="btn-dark">Proceed</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: GCASH QR                                             -->
+  <!-- ============================================================ -->
+  <div id="screen-gcash" class="screen">
+    <div class="flex-spacer"></div>
+    <div class="content" style="flex:none;">
+      <div class="gcash-card">
+        <div class="gcash-title">🔵 GCash</div>
+        <div style="color:white;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;">Scan to Pay Here</div>
+        <div class="gcash-qr">
+          <span style="font-size:40px;">📱</span><br>QR Code<br>(Scan via GCash app)
+        </div>
+      </div>
+    </div>
+    <div class="flex-spacer"></div>
+    <div class="cart-nav">
+      <button id="btn-gcash-back" class="btn-ghost">&lt;&lt; Back</button>
+      <button id="btn-gcash-next" class="btn-dark">Next</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: ORDER NUMBER                                         -->
+  <!-- ============================================================ -->
+  <div id="screen-order-number" class="screen">
+    <div class="order-number-header"><h1>Order Number</h1></div>
+    <div class="order-number-body">
+      <div class="order-number-card">
+        <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="130,12 228,67.5 228,192.5 130,248 32,192.5 32,67.5"
+            fill="none" stroke="#1E3A5F" stroke-width="2.5"/>
+        </svg>
+        <div class="order-number-brand">CLICK BITE</div>
+        <div class="order-number-num" id="order-num-display">000</div>
+      </div>
+      <p style="font-size:12px;color:#aaa;font-style:italic;margin-top:8px;">Cravings Called. We Answered</p>
+    </div>
+    <div style="padding:0 24px 40px;">
+      <button id="btn-order-num-done" class="btn-dark" style="width:100%;">Done</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: THANK YOU                                            -->
+  <!-- ============================================================ -->
+  <div id="screen-thankyou" class="screen">
+    <div class="flex-spacer"></div>
+    <div class="thankyou-icon">✅</div>
+    <div class="thankyou-title">Thank you for your purchase!</div>
+    <div class="thankyou-sub" id="thankyou-order-num">Check your order status below.</div>
+    <div class="flex-spacer"></div>
+    <div style="padding:24px;">
+      <button id="btn-thankyou-done" class="btn-primary">View Order Status</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: ORDER STATUS (customer board)                        -->
+  <!-- ============================================================ -->
+  <div id="screen-order-status" class="screen">
+    <div class="page-header" style="padding-top:52px;"><h1>Order Board</h1></div>
+    <div class="content">
+      <div class="status-table">
+        <div class="status-col">
+          <div class="status-col-header">⏳ Preparing</div>
+          <div id="status-preparing"></div>
+        </div>
+        <div class="status-col">
+          <div class="status-col-header">✅ Ready</div>
+          <div id="status-ready"></div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:12px 24px 32px;">
+      <button id="btn-status-claim" class="btn-dark" style="width:100%;">Claim</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: STAFF ORDERS                                         -->
+  <!-- ============================================================ -->
+  <div id="screen-staff-orders" class="screen">
+    <!-- Top badge + title -->
+    <div class="staff-top">
+      <div class="staff-badge">Canteen Staff</div>
+    </div>
+    <div class="staff-list-title">List Orders</div>
+
+    <!-- Active tab label (Done Orders / To Claim / Ready Orders / Preparing Orders) -->
+    <div id="staff-active-tab-label" class="staff-active-tab-label">Done Orders</div>
+
+    <!-- Orders list -->
+    <div id="staff-order-list" class="staff-order-scroll"></div>
+
+    <!-- Tab buttons at bottom -->
+    <div class="staff-tab-footer">
+      <button class="staff-tab-btn active" data-tab="done">Done Orders</button>
+      <button class="staff-tab-btn" data-tab="claim">To Claim</button>
+      <button class="staff-tab-btn" data-tab="ready">Ready Orders</button>
+      <button class="staff-tab-btn" data-tab="preparing">Preparing Orders</button>
+    </div>
+
+    <div class="staff-bottom-bar">
+      <button id="btn-staff-audit" class="btn-ghost" style="font-size:13px;padding:10px 20px;">Audit Logs</button>
+      <button id="btn-staff-board" class="btn-ghost" style="font-size:13px;padding:10px 20px;">Order Board</button>
+      <button id="btn-staff-done" class="btn-dark">Done</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: ORDER BOARD (PREPARING / READY columns)             -->
+  <!-- ============================================================ -->
+  <div id="screen-order-board" class="screen">
+    <div class="board-header">
+      <div class="board-col-head">PREPARING</div>
+      <div class="board-col-head">READY</div>
+    </div>
+    <div class="board-body">
+      <div class="board-col" id="board-preparing"></div>
+      <div class="board-col" id="board-ready"></div>
+    </div>
+    <div class="staff-bottom-bar">
+      <button id="btn-board-back" class="btn-ghost" style="font-size:13px;padding:10px 20px;">&lt;&lt; Back</button>
+      <button id="btn-board-claim" class="btn-dark">Claim</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: AUDIT LOGS — ORDERS PAGE                            -->
+  <!-- ============================================================ -->
+  <div id="screen-audit-orders" class="screen">
+    <div class="staff-top">
+      <div class="staff-badge">Canteen Staff</div>
+    </div>
+    <div class="staff-list-title" style="background:var(--yellow);">Audit Logs</div>
+    <div class="audit-section-label" style="margin:12px 16px 8px;">Orders:</div>
+    <div id="audit-orders" class="audit-grid-scroll"></div>
+    <div class="staff-bottom-bar">
+      <button id="btn-audit-orders-next" class="btn-dark" style="margin-left:auto;">Next</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: AUDIT LOGS — PAYMENT PAGE                           -->
+  <!-- ============================================================ -->
+  <div id="screen-audit-payment" class="screen">
+    <div class="staff-top">
+      <div class="staff-badge">Canteen Staff</div>
+    </div>
+    <div class="staff-list-title" style="background:var(--yellow);">Audit Logs</div>
+    <div class="audit-section-label" style="margin:12px 16px 8px;">Payment:</div>
+    <div id="audit-payments" class="audit-payment-scroll"></div>
+    <div class="staff-bottom-bar">
+      <button id="btn-audit-payment-done" class="btn-dark" style="margin-left:auto;">Done</button>
+    </div>
+  </div>
+
+</div><!-- #app -->
+
+<script src="app.js"></script>
+</body>
+</html>
